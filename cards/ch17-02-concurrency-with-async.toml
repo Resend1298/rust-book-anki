@@ -166,13 +166,24 @@ while let Some(msg) = rx.recv().await {
 '''
 
 [[cards]]
+id = "e88477d9-34b7-4d38-864b-7efc149627b4"
+type = "basic"
+front = '''
+如何强制让async block获取所需变量的ownership？
+'''
+back = '''
+`async move { ... }`
+'''
+
+[[cards]]
 id = "72708414-ac7f-4552-bb2c-817c9af81a76"
 type = "basic"
 front = '''
-`async move` block有什么作用？
+`async` block和`async move` block在捕获外部变量上有什么区别？
 '''
 back = '''
-和`move` closure一样，把block里用到的变量都move进block。
+- `async`：默认尽量借用，只在需要时获取ownership。
+- `async move`：强制获取所用外部变量的ownership。
 '''
 
 [[cards]]
