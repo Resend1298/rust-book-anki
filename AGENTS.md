@@ -1,7 +1,7 @@
 # AGENTS.md
 
 This repository builds Anki decks for [The Rust Programming Language](https://doc.rust-lang.org/book/).
-Cards are written by an agent, reviewed by another agent running a different model, revised by the first agent, then reviewed by a human.
+Cards are written by an agent, reviewed by other agents running different models, revised by the first agent, then reviewed by a human.
 
 ## Layout
 
@@ -93,10 +93,12 @@ For each section in that chapter:
 2. Write `cards/<section>.toml`.
 3. Check every card against "Writing cards".
 
-After all sections are done, stop.
-Another agent, running a different model, then reviews the cards.
-The review agent should write its findings to `REVIEW.md` in the project root, without editing the cards or reporting to the human.
-When the review comes back, revise the cards based on `REVIEW.md`, delete it, then stop.
+After all sections are done:
+
+1. Invoke every other available agent to review the chapter's cards. Instruct each reviewer to return findings without editing cards or invoking other agents.
+2. Evaluate the review feedback and revise the cards if necessary.
+3. Stop and wait for the human to review.
+
 No need to summarize the changes, the human will review every card anyway.
 
 ## Building
