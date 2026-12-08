@@ -1,0 +1,106 @@
+[[cards]]
+id = "f7abf7ae-821e-4987-9af4-c04b564bc5aa"
+type = "basic"
+front = '''
+什么是trait object？
+'''
+back = '''
+隐藏具体类型、只抽象指定trait共享行为的机制。
+'''
+
+[[cards]]
+id = "6147fa33-c440-47c8-a832-a23cfbec2104"
+type = "basic"
+front = '''
+如何表示trait object的类型？
+'''
+back = '''
+把`dyn`加trait名放在pointer后面，如`&dyn Trait`、`Box<dyn Trait>`。
+'''
+
+[[cards]]
+id = "49b1a64c-0865-431c-8f6f-f2c29176381f"
+type = "basic"
+front = '''
+类型`A`和`B`都实现了`Trait`，如何创建一个同时存放两者的trait object `Vec`？
+'''
+back = '''
+```rust
+let v: Vec<Box<dyn Trait>> = vec![Box::new(A), Box::new(B)];
+```
+'''
+
+[[cards]]
+id = "be56d0d9-02c1-4f36-bd1e-623df17432ce"
+type = "basic"
+front = '''
+想在同一个`Vec`中存放多种不同类型的值，什么时候用`enum`，什么时候用trait object？
+'''
+back = '''
+- `enum`：所有可能的类型在编译时已知且固定
+- trait object：类型集合不固定，允许外部代码通过实现trait加入新类型
+'''
+
+[[cards]]
+id = "4599f65b-24d2-4b6d-9073-ceb1cb17f678"
+type = "basic"
+front = '''
+以下两种struct定义有什么区别？
+
+```rust
+struct A {
+	items: Vec<Box<dyn Trait>>,
+}
+
+struct B<T: Trait> {
+	items: Vec<T>,
+}
+```
+'''
+back = '''
+- `A`的`items`中每个元素都是`Box<dyn Trait>`，内部可以同时存放多种不同的具体类型
+- `B`的每个instance中，`items`的所有元素必须是同一种具体类型
+'''
+
+[[cards]]
+id = "c8e7c4ed-0c26-4aeb-839e-5d94ccd2c479"
+type = "basic"
+front = '''
+把未实现指定trait的值放进`Box<dyn Trait>`，会在编译时还是运行时报错？
+'''
+back = '''
+编译时。
+'''
+
+[[cards]]
+id = "e96a0005-286d-4c00-91bb-cdaf3e89539f"
+type = "basic"
+front = '''
+static dispatch和dynamic dispatch有什么区别？
+'''
+back = '''
+- static dispatch：编译时就确定要调用哪个具体method
+- dynamic dispatch：运行时才查找并确定要调用哪个具体method
+'''
+
+[[cards]]
+id = "8137afdb-bfef-4dc7-94b9-9cbfcbedbcac"
+type = "basic"
+front = '''
+函数参数写`&impl Trait`和`&dyn Trait`，调用其中的trait method时分别使用哪种dispatch？
+'''
+back = '''
+- `&impl Trait`：static dispatch
+- `&dyn Trait`：dynamic dispatch
+'''
+
+[[cards]]
+id = "276958dc-5634-45cc-9299-bf82fb0ced1f"
+type = "basic"
+front = '''
+相比static dispatch，trait object的dynamic dispatch有哪些性能开销？
+'''
+back = '''
+- 运行时通常需要间接查找要调用的method
+- 编译器通常无法inline被调用的method
+'''

@@ -1,0 +1,40 @@
+[[cards]]
+id = "6ae40d6f-42ab-4700-975d-f2c7f73f392b"
+type = "basic"
+front = '''
+想在`Box<dyn Trait>`上调用一个获取自身ownership的trait method，self参数怎么写？
+'''
+back = '''
+`self: Box<Self>`
+普通`self`获取的是`dyn Trait`，大小不确定，`Box<Self>`获取的是一个`Box<>`，大小确定。
+'''
+
+[[cards]]
+id = "3b35a064-fc16-4c68-9d10-52875046146f"
+type = "basic"
+front = '''
+如何从`&mut Option<T>`中移出值，同时在原位置留下`None`？
+'''
+back = '''
+`.take()`，返回原来的`Option<T>`。
+'''
+
+[[cards]]
+id = "d3b505b7-4101-4375-84b2-b049ed5ed46e"
+type = "basic"
+front = '''
+在接收`&mut self`的method中，为什么不能直接把非`Copy`的field move出来消费后再赋新值？
+'''
+back = '''
+Rust不允许从`&mut`引用后面move出值，避免在赋新值前留下未初始化的field。
+'''
+
+[[cards]]
+id = "6e08a474-0408-4276-83a0-07fc0435570e"
+type = "basic"
+front = '''
+如何把`&Option<T>`转换成`Option<&T>`？
+'''
+back = '''
+`.as_ref()`
+'''

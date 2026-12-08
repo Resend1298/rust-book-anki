@@ -1,0 +1,20 @@
+[[cards]]
+id = "7003da2f-7eb4-4ab7-8c83-1ce32afbef10"
+type = "basic"
+front = '''
+Rust没有inheritance，如何让多个类型共享同一套method实现？
+'''
+back = '''
+在trait中提供method的默认实现。
+'''
+
+[[cards]]
+id = "ef6afbe0-11e8-4e3f-b2fa-67d76d1d006d"
+type = "basic"
+front = '''
+Rust没有inheritance，如何实现polymorphism？
+'''
+back = '''
+- 编译时：generics和trait bound
+- 运行时：trait object
+'''
