@@ -1,0 +1,67 @@
+[[cards]]
+id = "0ed28e1c-4f36-48e3-877c-985f2b3e4d68"
+type = "basic"
+front = '''
+如何在`if let`中同时检查pattern匹配和额外条件？
+'''
+back = '''
+用`&&`连接，后面的条件可以直接使用前面绑定的变量：
+
+```rust
+if let Some(x) = opt && x > 0 {
+	...
+}
+```
+'''
+
+[[cards]]
+id = "c108fa34-e628-4bbc-a538-90acaed04011"
+type = "basic"
+front = '''
+iterator的`.enumerate()`做什么？
+'''
+back = '''
+返回一个新iterator，产出从0开始编号的`(index, value)` tuple。
+'''
+
+[[cards]]
+id = "4f0e8425-d0f4-4a31-9bf6-d47b94de8940"
+type = "basic"
+front = '''
+在`for`循环中如何直接解构iterator产出的tuple？
+'''
+back = '''
+`for`后面直接写pattern：
+
+```rust
+for (a, b) in iter {
+	...
+}
+```
+'''
+
+[[cards]]
+id = "3d2ff7dd-8998-4685-9ce5-bb8bc530daa3"
+type = "basic"
+front = '''
+如何在函数或closure的参数中直接解构tuple？
+'''
+back = '''
+参数位置本身就是pattern，可以直接写解构语法：
+
+```rust
+fn foo((x, y): (i32, i32)) {}
+let f = |(x, y)| ...;
+```
+'''
+
+[[cards]]
+id = "5ffcffa3-8476-46ab-9395-ea664674762d"
+type = "basic"
+front = '''
+函数参数写`&(x, y): &(i32, i32)`和`(x, y): &(i32, i32)`时，`x`和`y`的类型分别是什么？
+'''
+back = '''
+- `&(x, y)`：`i32`
+- `(x, y)`：`&i32`
+'''

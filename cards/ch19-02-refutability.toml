@@ -1,0 +1,20 @@
+[[cards]]
+id = "b373cde3-d2a7-4648-bdf9-127f1de1d6fb"
+type = "basic"
+front = '''
+什么是irrefutable pattern和refutable pattern？
+'''
+back = '''
+- irrefutable pattern：对任何可能的值都能匹配，如`x`
+- refutable pattern：对某些可能的值会匹配失败，如`Some(x)`
+'''
+
+[[cards]]
+id = "46282a50-deaa-462d-87cb-bb1bb0bd92d0"
+type = "basic"
+front = '''
+当`if let`、`while let`或`let...else`的条件只有单个irrefutable pattern时，会怎样？
+'''
+back = '''
+能编译，但编译器会给出警告。
+'''
