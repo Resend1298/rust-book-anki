@@ -1,0 +1,260 @@
+[[cards]]
+id = "8bf76b72-6a4f-4d68-87eb-ba141db8a16c"
+type = "basic"
+front = '''
+`unsafe`会关闭所有安全检查吗？
+'''
+back = '''
+不会。
+reference等仍受正常检查，`unsafe`只放开需要手动保证安全的特定操作。
+'''
+
+[[cards]]
+id = "18e63fcc-3e1f-4b3e-a756-40c02fb8338e"
+type = "basic"
+front = '''
+不可变和可变的raw pointer类型怎么写？
+'''
+back = '''
+`*const T`和`*mut T`
+'''
+
+[[cards]]
+id = "09b643a7-588a-403d-a6d4-1dca6cbb6293"
+type = "basic"
+front = '''
+raw pointer相比reference，放松了哪些限制？
+'''
+back = '''
+- 允许同时存在指向同一地址的`*const T`和`*mut T`，或多个`*mut T`
+- 不保证指向有效内存
+- 可以为null
+'''
+
+[[cards]]
+id = "4f845b1a-4bcc-4418-a810-2129039be89c"
+type = "basic"
+front = '''
+创建和解引用raw pointer，哪个需要`unsafe`块？
+'''
+back = '''
+创建不需要，解引用需要。
+'''
+
+[[cards]]
+id = "f5d013d4-1a04-43d7-9f3c-4db15399c827"
+type = "basic"
+front = '''
+如何从变量创建raw pointer？
+'''
+back = '''
+- `&raw const x`生成`*const T`
+- `&raw mut x`生成`*mut T`
+'''
+
+[[cards]]
+id = "b67a24a0-ba55-4c64-b359-d64aeef5ebdb"
+type = "basic"
+front = '''
+把函数标记为`unsafe fn`表示什么？
+'''
+back = '''
+调用者必须自行满足编译器无法检查的安全前提。
+'''
+
+[[cards]]
+id = "4c1f6251-115c-4199-8b06-2c99bdd93be3"
+type = "basic"
+front = '''
+函数内部包含`unsafe`块时，函数本身必须标记为`unsafe fn`吗？
+'''
+back = '''
+不必。只要函数对所有输入都能保证安全，就可以包装成普通的safe函数对外提供。
+'''
+
+[[cards]]
+id = "86879628-540f-41cd-8270-d32724061dba"
+type = "basic"
+front = '''
+在`unsafe fn`的函数体内执行unsafe操作，还需要写`unsafe`块吗？
+'''
+back = '''
+需要写，否则编译器会警告。
+'''
+
+[[cards]]
+id = "e2fd1ef9-4c76-4994-8e88-9e516a18d782"
+type = "basic"
+front = '''
+如何把一个mutable slice按索引分成两个互不重叠的mutable slice？
+'''
+back = '''
+`.split_at_mut(mid)`
+'''
+
+[[cards]]
+id = "f6662ca0-2199-48b0-a025-7ecc8bed3d2e"
+type = "basic"
+front = '''
+如何在Rust中声明并调用C ABI的外部函数？
+'''
+back = '''
+在`unsafe extern "C"`块中声明签名，并在`unsafe`块内调用：
+
+```rust
+unsafe extern "C" {
+	fn abs(input: i32) -> i32;
+}
+
+unsafe {
+	abs(-3);
+}
+```
+'''
+
+[[cards]]
+id = "7cfa86fa-42fc-4634-b2af-a10b5f4ecc58"
+type = "basic"
+front = '''
+`extern "C"`中的`"C"`指定的是什么？
+'''
+back = '''
+外部函数使用的ABI（application binary interface），定义函数在汇编层的调用约定。
+'''
+
+[[cards]]
+id = "1698ccb8-6c90-41e7-9e8e-cbc3dd59dbb1"
+type = "basic"
+front = '''
+如果确定`unsafe extern`块里的某个外部函数可以安全调用，如何让调用方不必写`unsafe`块？
+'''
+back = '''
+在声明前加`safe`关键字：
+
+```rust
+unsafe extern "C" {
+	safe fn sqrt(x: f64) -> f64;
+}
+```
+'''
+
+[[cards]]
+id = "487bf638-0e2f-4730-b148-29ef3c5af9dd"
+type = "basic"
+front = '''
+如何导出一个Rust函数，供C等其他语言通过FFI调用？
+'''
+back = '''
+加上`#[unsafe(no_mangle)]`和`pub extern "C"`：
+
+```rust
+#[unsafe(no_mangle)]
+pub extern "C" fn call_from_c() {}
+```
+'''
+
+[[cards]]
+id = "8b0dcd46-5bbf-48f8-bc6a-bb4160bade13"
+type = "basic"
+front = '''
+导出给其他语言的Rust函数为什么需要`no_mangle`？
+'''
+back = '''
+禁止编译器改写函数名（name mangling），让其他语言能按原名链接到它。
+'''
+
+[[cards]]
+id = "a83643f9-839f-42bd-99bd-2778b992146e"
+type = "basic"
+front = '''
+为什么`#[unsafe(no_mangle)]`属性必须标为`unsafe`？
+'''
+back = '''
+禁止name mangling可能引发跨库重名冲突，编译器无法保证符号唯一，需由程序员负责。
+'''
+
+[[cards]]
+id = "e3a22ff5-b72d-40eb-aac6-f019be5cfefc"
+type = "basic"
+front = '''
+`static`变量和`const`常量有哪些主要区别？
+'''
+back = '''
+- `static`在内存中有固定地址，每次访问都是同一份数据；`const`在使用处允许复制数据
+- `static`可以声明为`mut`；`const`不能可变
+'''
+
+[[cards]]
+id = "c34a8a7a-5c6e-4b1f-a70d-71e4d0080a0d"
+type = "basic"
+front = '''
+读取不可变`static`变量需要`unsafe`吗？读写`static mut`变量呢？
+'''
+back = '''
+读取不可变`static`不需要；读写`static mut`都需要`unsafe`。
+'''
+
+[[cards]]
+id = "ecc87671-437b-4096-8baf-04144122dd4c"
+type = "basic"
+front = '''
+编译器默认拒绝创建指向`static mut`变量的reference，应该怎么读取它的值？
+'''
+back = '''
+用raw pointer解引用，如`unsafe { *(&raw const X) }`。
+'''
+
+[[cards]]
+id = "00d6d1b2-5e0b-4f9d-ba67-0cfa69d9d5c9"
+type = "basic"
+front = '''
+写`unsafe fn`和`unsafe`块时，文档与注释的惯例分别是什么？
+'''
+back = '''
+- `unsafe fn`：在doc comment中写`/// # Safety`小节，说明调用者须满足的安全前提
+- `unsafe`块：写`// SAFETY:`注释，说明此处为何满足安全前提
+'''
+
+[[cards]]
+id = "ad3d8a77-2d3f-447f-98a5-d3bbe2996c44"
+type = "basic"
+front = '''
+什么情况下trait需要定义为`unsafe trait`？
+'''
+back = '''
+当trait包含编译器无法自动验证的不变量，需要实现者手动保证时。
+'''
+
+[[cards]]
+id = "3854f49b-5195-4576-b9f5-cda730d517df"
+type = "basic"
+front = '''
+如何定义和实现一个`unsafe` trait？
+'''
+back = '''
+```rust
+unsafe trait Trait {}
+
+unsafe impl Trait for Type {}
+```
+'''
+
+[[cards]]
+id = "e5040050-308c-45c3-a4d1-f1b0b6ea1f84"
+type = "basic"
+front = '''
+Miri是什么？
+'''
+back = '''
+Rust官方的动态分析工具，在运行程序或测试时检测undefined behavior。
+'''
+
+[[cards]]
+id = "903eb29a-bcd3-450e-876e-9db7b23d2ff3"
+type = "basic"
+front = '''
+Miri运行没有报错，能证明`unsafe`代码一定没有undefined behavior吗？
+'''
+back = '''
+不能。Miri是动态检查，只覆盖实际执行到的代码路径，且无法检测所有unsoundness。
+'''
