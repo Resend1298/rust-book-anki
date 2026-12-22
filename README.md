@@ -7,6 +7,12 @@
 
 Anki decks for [The Rust Programming Language](https://doc.rust-lang.org/book/).
 
+## Screenshots
+
+<img src="screenshots/basic.png" alt="A basic card showing both the question and the answer" width="600">
+
+<img src="screenshots/cloze.png" alt="A cloze card with one item hidden" width="256">
+
 ## Relationship to the book
 
 The decks are a companion to the book, not a replacement for it.
