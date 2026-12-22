@@ -10,6 +10,9 @@ from markdown_it import MarkdownIt
 LAST_CHAPTER_NUM = 21
 DECK_ID_PREFIX = "12592208"
 CSS = pygments.formatters.HtmlFormatter(style="nord").get_style_defs("pre") + """
+pre, code {
+	font-family: "JetBrains Mono", monospace;
+}
 pre {
 	padding: 0.5em 0.8em; /* add some padding between the code and the border */
 	overflow-x: auto; /* add horizontal scroll if the code is too wide */
@@ -50,16 +53,16 @@ MODEL_BASIC = genanki.Model(model_id=1534339908,
                             name="Rust Book Basic",
                             fields=[{"name": "id"}, {"name": "front"}, {"name": "back"}],
                             templates=[{"name": "Card 1",
-                                        "qfmt": "{{front}}",
-                                        "afmt": "<div class='card-body'>{{FrontSide}}<hr id='answer'>{{back}}</div>"}],
+                                        "qfmt": "<div lang='zh-CN'>{{front}}</div>",
+                                        "afmt": "<div class='card-body' lang='zh-CN'>{{FrontSide}}<hr id='answer'>{{back}}</div>"}],
                             css=CSS)
 # noinspection SpellCheckingInspection
 MODEL_CLOZE = genanki.Model(model_id=1220447748,
                             name="Rust Book Cloze",
                             fields=[{"name": "id"}, {"name": "text"}, {"name": "extra"}],
                             templates=[{"name": "Card 1",
-                                        "qfmt": "{{cloze:text}}",
-                                        "afmt": "<div class='card-body'>{{cloze:text}}{{#extra}}<hr id='answer'>{{extra}}{{/extra}}</div>"}],
+                                        "qfmt": "<div lang='zh-CN'>{{cloze:text}}</div>",
+                                        "afmt": "<div class='card-body' lang='zh-CN'>{{cloze:text}}{{#extra}}<hr id='answer'>{{extra}}{{/extra}}</div>"}],
                             css=CSS,
                             model_type=genanki.Model.CLOZE)
 
