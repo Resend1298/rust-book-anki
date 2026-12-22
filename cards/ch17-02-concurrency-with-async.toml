@@ -116,7 +116,7 @@ back = '''
 let (tx, mut rx) = tokio::sync::mpsc::channel(capacity);
 ```
 
-`mux rx`是因为编译器可以通过mut ref来确保只有一个接收端。
+`mut rx`是因为编译器可以通过mut ref来确保只有一个接收端。
 `capacity`是channel里最多能缓存多少条消息。
 '''
 
