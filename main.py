@@ -12,6 +12,7 @@ DECK_ID_PREFIX = "12592208"
 CSS = pygments.formatters.HtmlFormatter(style="nord").get_style_defs("pre") + """
 pre, code {
 	font-family: "JetBrains Mono", monospace;
+	font-variant-ligatures: none; /* show -> and != as separate characters */
 }
 pre {
 	padding: 0.5em 0.8em; /* add some padding between the code and the border */
