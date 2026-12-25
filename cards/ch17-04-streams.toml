@@ -29,7 +29,7 @@ back = '''
 use tokio_stream::StreamExt;
 
 while let Some(v) = stream.next().await {
-	...
+	// ...
 }
 ```
 '''

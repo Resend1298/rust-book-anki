@@ -160,7 +160,7 @@ front = '''
 back = '''
 ```rust
 while let Some(msg) = rx.recv().await {
-	...
+	// ...
 }
 ```
 '''

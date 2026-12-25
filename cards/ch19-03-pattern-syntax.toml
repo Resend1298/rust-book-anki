@@ -121,8 +121,8 @@ back = '''
 
 ```rust
 match num {
-	Some(x) if x % 2 == 0 => ...,
-	_ => ...,
+	Some(x) if x % 2 == 0 => /* ... */,
+	_ => /* ... */,
 }
 ```
 '''
@@ -156,7 +156,7 @@ back = '''
 用新变量绑定，再用match guard比较：
 
 ```rust
-Some(n) if n == target => ...
+Some(n) if n == target => /* ... */
 ```
 '''
 

@@ -77,7 +77,7 @@ front = '''
 
 ```rust
 async fn f() -> i32 {
-	...
+	// ...
 }
 ```
 '''
@@ -85,7 +85,7 @@ back = '''
 ```rust
 fn f() -> impl Future<Output = i32> {
 	async move {
-		...
+		// ...
 	}
 }
 ```
@@ -141,7 +141,7 @@ back = '''
 ```rust
 #[tokio::main]
 async fn main() {
-	...
+	// ...
 }
 ```
 '''

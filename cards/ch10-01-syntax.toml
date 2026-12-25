@@ -38,7 +38,7 @@ front = '''
 '''
 back = '''
 ```rust
-impl<T> S<T> { ... }
+impl<T> S<T> {}
 ```
 '''
 
@@ -64,7 +64,7 @@ back = '''
 
 ```rust
 impl<T> S<T> {
-	fn f<U>(self, x: U) { ... }
+	fn f<U>(self, x: U) {}
 }
 ```
 '''

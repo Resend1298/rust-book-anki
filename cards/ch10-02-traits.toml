@@ -32,7 +32,7 @@ back = '''
 ```rust
 impl Trait for Type {
 	fn f() {
-		...
+		// ...
 	}
 }
 ```
